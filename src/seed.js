@@ -5,7 +5,7 @@ import * as store from './lib/store.js';
 import { hashPassword } from './lib/auth.js';
 import { COURIER_INICIAL, COMUNAS_RM_INICIAL } from './lib/chile.js';
 
-const PRECIO = 39990;
+const PRECIO = 34990;
 const DETALLES = [
   'Terminación tipo gamuza, suave y aterciopelada al tacto',
   'Bordado de alta densidad con relieve',

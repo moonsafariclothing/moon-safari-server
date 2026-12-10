@@ -32,7 +32,7 @@ store.mutate((d) => {
   if (!d.settings.looks) d.settings.looks = seedData().settings.looks;
   if (!d.settings.custom) d.settings.custom = seedData().settings.custom;
   // Migración precios + deshabilitar WebPay y MercadoPago
-  for (const p of d.products) if (p.price < 39990) p.price = 39990;
+  for (const p of d.products) p.price = 34990;
   if (d.settings.custom?.price < 49990) d.settings.custom.price = 49990;
   if (d.settings.payments?.webpay) d.settings.payments.webpay.enabled = false;
   if (d.settings.payments?.mercadopago) d.settings.payments.mercadopago.enabled = false;
