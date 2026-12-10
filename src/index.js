@@ -113,7 +113,7 @@ app.use((err, req, res, _next) => {
 housekeeping();
 setInterval(housekeeping, 60 * 60e3).unref();
 
-const HOST = LAN ? '0.0.0.0' : '127.0.0.1';
+const HOST = (LAN || process.env.HTTPS === '1') ? '0.0.0.0' : '127.0.0.1';
 const server = app.listen(PORT, HOST, () => {
   console.log(`\n  Moon Safari → http://localhost:${PORT}`);
   if (LAN) {
