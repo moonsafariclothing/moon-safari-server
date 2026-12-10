@@ -5,7 +5,7 @@ import * as store from './lib/store.js';
 import { hashPassword } from './lib/auth.js';
 import { COURIER_INICIAL, COMUNAS_RM_INICIAL } from './lib/chile.js';
 
-const PRECIO = 24990;
+const PRECIO = 39990;
 const DETALLES = [
   'Terminación tipo gamuza, suave y aterciopelada al tacto',
   'Bordado de alta densidad con relieve',
@@ -80,7 +80,7 @@ export function seedData() {
       ],
       announcement: 'Envío gratis en compras sobre $50.000 · Despacho a todo Chile',
       lowStockAt: 5,
-      custom: { enabled: true, price: 34990, leadTime: '10 a 15 días hábiles', label: 'Jockey personalizado' },
+      custom: { enabled: true, price: 49990, leadTime: '10 a 15 días hábiles', label: 'Jockey personalizado' },
       promo: { enabled: true, minQty: 2, percent: 10, label: 'Lleva 2 o más y obtén 10% de descuento' },
       shipping: {
         freeThreshold: 50000,
@@ -89,8 +89,8 @@ export function seedData() {
         pickup: { enabled: true, label: 'Retiro en tienda', address: 'Dirección por confirmar, Santiago', hours: 'Lunes a viernes, 10:00 a 18:00' },
       },
       payments: {
-        webpay: { enabled: true },
-        mercadopago: { enabled: true },
+        webpay: { enabled: false },
+        mercadopago: { enabled: false },
         flow: { enabled: true },
         transfer: { enabled: true, bank: 'Banco por confirmar', type: 'Cuenta corriente', number: '000000000', rut: '00.000.000-0', holder: 'Moon Safari SpA', email: 'pagos@moonsafari.cl' },
       },
