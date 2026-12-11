@@ -5,7 +5,7 @@ import * as store from './lib/store.js';
 import { hashPassword } from './lib/auth.js';
 import { COURIER_INICIAL, COMUNAS_RM_INICIAL } from './lib/chile.js';
 
-const PRECIO = 34990;
+const PRECIO = 35000;
 const DETALLES = [
   'Terminación tipo gamuza, suave y aterciopelada al tacto',
   'Bordado de alta densidad con relieve',
@@ -36,24 +36,24 @@ export function seedData() {
   return {
     version: 1,
     products: withFocus([
-      P('the-romantic', 'The Romantic', 'Stay Wild. Love Deeply.', 'Beige arena', '#d8c3a0',
+      P('the-romantic', 'The Romantic', 'Pasión sin disculpas.', 'Beige arena', '#d8c3a0',
         ['romantic-studio', 'romantic-1', 'romantic-3', 'romantic-2', 'romantic-4', 'romantic-5'],
-        'Hecho para quienes viven con pasión y aman sin miedo. El conejo negro es independencia, misterio y rebeldía. La rosa roja, el valor de sentir intensamente sin dejar de ser tú. El equilibrio exacto entre elegancia y actitud.',
+        'La rosa no es un signo de debilidad. Es un acto de valentía. Roja sobre beige arena, bordada hilo a hilo sobre un conejo que no pide permiso para sentir. Para quienes aman sin miedo y viven con toda la intensidad que el mundo intenta apagar. Elegancia con actitud. Pasión sin disculpas.',
         { featured: true, cutout: '/img/romantic-cutout.webp', lens: '/img/romantic-3.webp', macro: '/img/romantic-macro.webp', macroHd: '/img/romantic-macro-hd.webp' }),
       P('the-outlaw', 'The Outlaw', 'Nadie te dice quién ser.', 'Negro', '#111111',
         ['outlaw-studio', 'outlaw-1', 'outlaw-2', 'outlaw-3', 'outlaw-4', 'outlaw-5'],
-        'Mirada firme, pañuelo arriba y cero explicaciones. The Outlaw es para quienes trazan su propio camino en la ciudad. Bordado en relieve con bandana azul sobre negro profundo.',
+        'No sigue reglas. No necesita explicaciones. The Outlaw lleva el pañuelo arriba y la mirada al frente, listo para lo que venga. Negro profundo, bordado en relieve, diseñado para los que trazan su propio camino sin pedir permiso. La ciudad es tuya.',
         { featured: true, cutout: '/img/outlaw-cutout.webp', lens: '/img/outlaw-4.webp' }),
       P('the-king', 'The King', 'La corona se lleva, no se pide.', 'Café', '#4a2e22',
-        ['king-studio'], 'Una corona dorada bordada sobre un conejo de mirada serena. Para quienes no necesitan alzar la voz para mandar.', { cutout: '/img/king-cutout.webp' }),
+        ['king-studio'], 'El poder no se pide. Se porta. Corona dorada sobre café oscuro, bordada hilo a hilo con la precisión de quien sabe lo que vale. Para los que no necesitan alzar la voz porque su presencia ya lo dice todo. Silencio con autoridad.', { cutout: '/img/king-cutout.webp' }),
       P('the-cool', 'The Cool', 'Siempre con luz propia.', 'Café', '#4a2e22',
-        ['cool-studio', 'cool-2'], 'Lentes dorados, actitud relajada y la noche por delante. The Cool es el jockey de los que llegan tarde y se roban la atención.', { cutout: '/img/cool-cutout.webp', lens: '/img/cool-2.webp' }),
+        ['cool-studio', 'cool-2'], 'Llega tarde. Se roba la atención. Se va cuando quiere. The Cool es el jockey de los que convierten cada momento en su propio escenario. Lentes dorados, terminación gamuza, actitud de sobra. La noche es tuya.', { cutout: '/img/cool-cutout.webp', lens: '/img/cool-2.webp' }),
       P('the-muse', 'The Muse', 'Dulce, pero con carácter.', 'Negro', '#111111',
-        ['muse-studio'], 'Un lazo rojo encendido sobre negro. Femenino, audaz y fácil de combinar con todo tu clóset.', { cutout: '/img/muse-cutout.webp' }),
+        ['muse-studio'], 'Un lazo rojo encendido sobre el negro más profundo. Femenino, audaz y sin pedir permiso. The Muse es para quienes son la inspiración de la sala sin intentarlo. Audaz cuando quiere, suave cuando elige. Imposible de ignorar.', { cutout: '/img/muse-cutout.webp' }),
       P('the-undercover', 'The Undercover', 'Discreto. Imposible de ignorar.', 'Café', '#4a2e22',
-        ['undercover-1'], 'Gorro negro, mirada ámbar y aire de misterio. Para quienes se mueven en silencio y dejan huella.', { cutout: '/img/undercover-cutout.webp' }),
+        ['undercover-1'], 'Se mueve en silencio. Deja huella sin que nadie lo vea venir. Gorro negro sobre café, mirada ámbar, cero ruido. Para los que saben que el misterio es el mejor accesorio. Prefieren ser descubiertos que presentados.', { cutout: '/img/undercover-cutout.webp' }),
       P('the-wanderer', 'The Wanderer', 'El camino es el destino.', 'Verde oliva', '#5b5a35',
-        ['wanderer-1'], 'Tono sobre tono en verde oliva, con un trébol bordado de la suerte. Para espíritus libres que siempre van por más.', { cutout: '/img/wanderer-cutout.webp' }),
+        ['wanderer-1'], 'Un trébol bordado en tono sobre tono para el que nunca se queda quieto. No busca el camino más fácil: busca el que vale la pena. Para los que creen que la próxima esquina siempre esconde algo mejor. Free spirit. Always moving.', { cutout: '/img/wanderer-cutout.webp' }),
     ]),
     orders: [],
     rights: [],
@@ -80,8 +80,8 @@ export function seedData() {
       ],
       announcement: 'Envío gratis en compras sobre $50.000 · Despacho a todo Chile',
       lowStockAt: 5,
-      custom: { enabled: true, price: 49990, leadTime: '10 a 15 días hábiles', label: 'Jockey personalizado' },
-      promo: { enabled: true, minQty: 2, percent: 10, label: 'Lleva 2 o más y obtén 10% de descuento' },
+      custom: { enabled: true, price: 50000, leadTime: '10 a 15 días hábiles', label: 'Jockey personalizado' },
+      promo: { enabled: false, minQty: 2, percent: 10, label: 'Lleva 2 o más y obtén 10% de descuento' },
       shipping: {
         freeThreshold: 50000,
         rm: { enabled: true, label: 'Envío Moon Safari (Santiago)', eta: '24 a 48 horas hábiles', comunas: COMUNAS_RM_INICIAL },
