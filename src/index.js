@@ -37,10 +37,15 @@ store.mutate((d) => {
   if (d.settings.payments?.webpay) d.settings.payments.webpay.enabled = false;
   if (d.settings.payments?.mercadopago) d.settings.payments.mercadopago.enabled = false;
   if (d.settings.promo) d.settings.promo.enabled = false;
-  // Migración descripciones y taglines
+  // Migración nombres, descripciones y taglines
   for (const p of d.products) {
     const s = base.find((x) => x.slug === p.slug);
-    if (s) { p.story = s.story; p.tagline = s.tagline; }
+    if (s) { p.name = s.name; p.story = s.story; p.tagline = s.tagline; p.color = s.color; p.colorHex = s.colorHex; }
+  }
+  // Agregar The Back si no existe
+  if (!d.products.find((p) => p.slug === 'the-back')) {
+    const tb = base.find((x) => x.slug === 'the-back');
+    if (tb) d.products.push(tb);
   }
 });
 
