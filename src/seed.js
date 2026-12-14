@@ -126,7 +126,7 @@ export function seedData() {
         freeThreshold: 50000,
         rm: { enabled: true, label: 'Envío Moon Safari (Santiago)', eta: '24 a 48 horas hábiles', comunas: COMUNAS_RM_INICIAL },
         courier: { enabled: true, label: 'Courier a domicilio', carriers: ['Starken', 'Chilexpress', 'Blue Express'], eta: '10 días hábiles', regions: COURIER_INICIAL },
-        pickup: { enabled: true, label: 'Retiro en tienda', address: 'Dirección por confirmar, Santiago', hours: 'Lunes a viernes, 10:00 a 18:00' },
+        pickup: { enabled: false, label: 'Retiro en tienda', address: 'Dirección por confirmar, Santiago', hours: 'Lunes a viernes, 10:00 a 18:00' },
       },
       payments: {
         webpay: { enabled: false },
