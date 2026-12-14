@@ -33,7 +33,11 @@ store.mutate((d) => {
   if (!d.settings.custom) d.settings.custom = seedData().settings.custom;
   // Migración precios + deshabilitar WebPay y MercadoPago
   for (const p of d.products) p.price = 35000;
-  if (d.settings.custom) d.settings.custom.price = 50000;
+  if (d.settings.custom) { d.settings.custom.price = 42000; d.settings.custom.leadTime = '10 días hábiles'; }
+  if (d.settings.shipping?.courier) d.settings.shipping.courier.eta = '10 días hábiles';
+  // Detalles con bordado 3D (reemplaza todo el array ya que son textos fijos)
+  const detalles3d = seedData().products[0]?.details;
+  if (detalles3d) for (const p of d.products) p.details = detalles3d;
   if (d.settings.payments?.webpay) d.settings.payments.webpay.enabled = false;
   if (d.settings.payments?.mercadopago) d.settings.payments.mercadopago.enabled = false;
   if (d.settings.promo) d.settings.promo.enabled = false;
@@ -42,11 +46,20 @@ store.mutate((d) => {
     const s = base.find((x) => x.slug === p.slug);
     if (s) { p.name = s.name; p.story = s.story; p.tagline = s.tagline; p.color = s.color; p.colorHex = s.colorHex; }
   }
-  // Agregar The Back si no existe
-  if (!d.products.find((p) => p.slug === 'the-back')) {
-    const tb = base.find((x) => x.slug === 'the-back');
-    if (tb) d.products.push(tb);
+  // Catálogo dic-2026: fotos de estudio nuevas en los jockeys existentes (una sola vez, conserva fotos subidas en el admin)
+  d.migrations = d.migrations || {};
+  if (!d.migrations.catalogo202612) {
+    const viejas = ['/img/undercover-1.webp'];
+    for (const slug of ['the-romantic', 'the-muse', 'the-undercover', 'the-wanderer', 'the-back']) {
+      const p = d.products.find((x) => x.slug === slug), s = base.find((x) => x.slug === slug);
+      if (!p || !s) continue;
+      p.images = [...s.images, ...p.images.filter((i) => !s.images.includes(i) && !viejas.includes(i))];
+      if (slug === 'the-undercover') p.cutout = null;   // el recorte antiguo era otro diseño (gorro)
+    }
+    d.migrations.catalogo202612 = true;
   }
+  // Agrega los jockeys y variantes de color que falten (The Back, The Lucky, The Undercover y colores nuevos)
+  for (const s of base) if (!d.products.find((p) => p.slug === s.slug)) d.products.push(s);
 });
 
 const app = express();

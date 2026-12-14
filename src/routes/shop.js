@@ -17,6 +17,7 @@ const publicProduct = (p, low) => ({
   id: p.id, slug: p.slug, name: p.name, tagline: p.tagline, color: p.color, colorHex: p.colorHex,
   price: p.price, compareAt: p.compareAt, images: p.images, story: p.story, details: p.details, featured: p.featured,
   cutout: p.cutout || null, spin: p.spin || [], macro: p.macro || null, macroHd: p.macroHd || null, hd: p.hd || [], focus: p.focus || null, macroFocus: p.macroFocus || null, lens: p.lens || null,
+  variantOf: p.variantOf || null, ...(p.model3d !== undefined ? { model3d: p.model3d } : {}),
   soldOut: p.stock <= 0, lowStock: p.stock > 0 && p.stock <= low ? p.stock : null,
 });
 
