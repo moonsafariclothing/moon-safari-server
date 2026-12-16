@@ -21,41 +21,39 @@ const P = (slug, name, tagline, color, colorHex, images, story, extra = {}) => (
 });
 
 
-const FOCUS = {
-  'the-romantic': { focus: { x: 0.508, y: 0.394, w: 0.279, h: 0.302 }, macroFocus: { x: 0.538, y: 0.342, w: 0.410, h: 0.626 } },
-  'the-outlaw': { focus: { x: 0.535, y: 0.418, w: 0.273, h: 0.276 } },
-  'the-king': { focus: { x: 0.528, y: 0.420, w: 0.293, h: 0.286 } },
-  'the-cool': { focus: { x: 0.530, y: 0.419, w: 0.299, h: 0.283 } },
-  'the-muse': { focus: { x: 0.560, y: 0.425, w: 0.312, h: 0.252 } },
-  'the-undercover': { focus: { x: 0.530, y: 0.430, w: 0.320, h: 0.300 } },
-  'the-wanderer': { focus: { x: 0.535, y: 0.420, w: 0.352, h: 0.280 } },
-};
+const FOCUS = {};   // las fotos nuevas usan el encuadre por defecto de la lupa
 const withFocus = (list) => list.map((p) => ({ ...p, ...(FOCUS[p.slug] || {}) }));
 
-// Variantes de color de cada diseño (fotos de estudio en img/catalogo).
+// Variantes de color de cada diseño (fotos de estudio con fondo negro, img/negro).
 // [slug, diseño base, color, hex, fotos, 3D {color, motif} o null]
 const VARIANTES = [
-  ['the-romantic-mostaza', 'the-romantic', 'Mostaza', '#c8872e', ['romantic-mostaza-1'], { color: '#b97a2c', motif: 'rosa' }],
-  ['the-romantic-crema', 'the-romantic', 'Crema', '#e6d8bd', ['romantic-crema-1'], { color: '#d9ccb0', motif: 'rosa' }],
-  ['the-illuminati-negro', 'the-undercover', 'Negro', '#111111', ['illuminati-negro-1'], null],
-  ['the-illuminati-crema', 'the-undercover', 'Crema', '#e6d8bd', ['illuminati-crema-1'], null],
-  ['the-urban-negro', 'the-king', 'Negro', '#111111', ['urban-negro-1'], { color: '#2b2c2e', motif: 'corona' }],
-  ['the-urban-rosa', 'the-king', 'Rosa', '#e3a09c', ['urban-rosa-1', 'urban-rosa-2', 'urban-rosa-3'], { color: '#d99894', motif: 'corona' }],
-  ['the-cool-mostaza', 'the-cool', 'Mostaza', '#c8872e', ['cool-mostaza-1'], { color: '#b97a2c', motif: 'lentes' }],
+  ['the-illuminati-negro', 'the-undercover', 'Negro', '#111111', ['illuminati-negro-1', 'illuminati-negro-2'], null],
+  ['the-undercover-oliva', 'the-undercover-negro', 'Verde oliva', '#5b5a35', ['urban-oliva-1'], { color: '#4f5235', motif: 'gorro' }],
+  // The Street (conejo con bandana) es su propio personaje, no una variante de The Urban
+  ['the-outlaw-oliva', 'the-undercover-negro', 'Verde oliva', '#5f5a3e', ['urban-bandana-oliva-1', 'urban-bandana-oliva-2', 'urban-bandana-oliva-3', 'urban-bandana-oliva-4'], { color: '#4f5235', motif: 'bandana' }, true,
+    { variantOf: null, name: 'The Street', tagline: 'Nacido para destacar, no para encajar.', story: 'Inspirado en la cultura urbana, la rebeldía y la libertad de expresión. Su conejo con bandana representa a quienes no siguen tendencias, sino que crean su propio estilo. Una combinación de carácter, personalidad y actitud callejera.' }],
   ['the-back-mostaza', 'the-back', 'Mostaza', '#c8872e', ['back-mostaza-1'], null],
-  ['the-back-rosa', 'the-back', 'Rosa', '#e3a09c', ['back-rosa-1'], null],
-  ['the-outlaw-oliva', 'the-outlaw', 'Verde oliva', '#5b5a35', ['street-oliva-1', 'street-oliva-2', 'street-oliva-3', 'street-oliva-4'], { color: '#4f5235', motif: 'bandana' }],
+  ['the-back-rosa', 'the-back', 'Rosa', '#e3a09c', ['back-rosa-1', 'back-rosa-2', 'back-rosa-3'], null],
   ['the-wild-negro', 'the-wanderer', 'Negro', '#111111', ['wild-negro-1'], null],
-  ['the-undercover-oliva', 'the-undercover-negro', 'Verde oliva', '#5b5a35', ['undercover-oliva-1'], { color: '#4f5235', motif: 'gorro' }],
+  // Ya no se muestran (sin foto con fondo negro): quedan en la base, inactivos
+  ['the-romantic-mostaza', 'the-romantic', 'Mostaza', '#c8872e', [], null, false],
+  ['the-romantic-crema', 'the-romantic', 'Crema', '#e6d8bd', [], null, false],
+  ['the-illuminati-crema', 'the-undercover', 'Crema', '#e6d8bd', [], null, false],
+  ['the-urban-negro', 'the-king', 'Negro', '#111111', [], null, false],
+  ['the-urban-rosa', 'the-king', 'Rosa', '#e3a09c', [], null, false],
+  ['the-cool-mostaza', 'the-cool', 'Mostaza', '#c8872e', [], null, false],
 ];
 
+// Solo se muestran los jockeys con fotos de fondo negro (carpeta "img nuevas")
+export const INACTIVOS = ['the-outlaw', ...VARIANTES.filter((v) => v[6] === false).map((v) => v[0])];
+
 function variantes(base) {
-  return VARIANTES.map(([slug, of, color, colorHex, imgs, model3d]) => {
+  return VARIANTES.map(([slug, of, color, colorHex, imgs, model3d, active = true, extra = {}]) => {
     const b = base.find((p) => p.slug === of);
     return {
-      ...b, id: crypto.randomUUID(), slug, variantOf: of, color, colorHex, featured: false,
-      images: imgs.map((i) => `/img/catalogo/${i}.webp`), cutout: null, lens: null, macro: null, macroHd: null, spin: [], hd: [],
-      model3d: model3d || false, createdAt: new Date().toISOString(),
+      ...b, id: crypto.randomUUID(), slug, variantOf: of, color, colorHex, featured: false, active,
+      images: imgs.map((i) => `/img/negro/${i}.webp`), cutout: null, lens: null, macro: null, macroHd: null, spin: [], hd: [],
+      model3d: model3d || false, createdAt: new Date().toISOString(), ...extra,
     };
   });
 }
@@ -67,33 +65,38 @@ export function seedData() {
     version: 1,
     products: withFocus(conVariantes([
       P('the-romantic', 'The Romantic', 'Ama sin miedo.', 'Beige arena', '#d8c3a0',
-        ['romantic-studio', 'romantic-1', 'romantic-3', 'romantic-2', 'romantic-4', 'romantic-5', 'catalogo/romantic-beige-1'],
-        'Porque hasta las almas más salvajes tienen un lado romántico. El conejo negro con una rosa roja representa la sensibilidad, la pasión y la valentía de expresar lo que sentimos. Su acabado tipo gamuza, color beige arena y bordado en relieve crean una combinación de elegancia y personalidad. Ama sin miedo.',
-        { featured: true, cutout: '/img/romantic-cutout.webp', lens: '/img/romantic-3.webp', macro: '/img/romantic-macro.webp', macroHd: '/img/romantic-macro-hd.webp' }),
-      P('the-outlaw', 'The Street', 'Nunca sigas a la multitud.', 'Negro', '#111111',
+        ['negro/romantic-beige-1', 'negro/romantic-beige-2', 'negro/romantic-beige-3', 'negro/romantic-beige-4', 'romantic-1', 'romantic-2', 'romantic-3', 'romantic-4', 'romantic-5'],
+        'Porque hasta las almas más salvajes tienen un lado romántico. Representa la sensibilidad, la pasión y la valentía de expresar lo que sentimos. Un diseño para quienes encuentran belleza en lo inesperado y hacen de su autenticidad su mayor fortaleza.',
+        { featured: true, model3d: { color: '#b8a88d', motif: 'rosa' } }),
+      P('the-outlaw', 'The Street', 'Nacido para destacar, no para encajar.', 'Negro', '#111111',
         ['outlaw-studio', 'outlaw-1', 'outlaw-2', 'outlaw-3', 'outlaw-4', 'outlaw-5'],
-        'Nacido para destacar, nunca para encajar. Su conejo con bandana azul representa la rebeldía, la independencia y la libertad de vivir bajo tus propias reglas. El acabado negro tipo gamuza y su bordado en relieve crean una identidad urbana y desafiante. Nunca sigas a la multitud.',
-        { featured: true, cutout: '/img/outlaw-cutout.webp', lens: '/img/outlaw-4.webp' }),
-      P('the-king', 'The Urban', 'Domina tu territorio.', 'Café', '#4a2e22',
-        ['king-studio'], 'Para quienes convierten la ciudad en su territorio. Representa la seguridad, la independencia y la libertad de expresarse sin pedir permiso. Una combinación de streetwear, elegancia y personalidad, con un bordado que marca la diferencia. Domina tu territorio.', { cutout: '/img/king-cutout.webp' }),
-      P('the-cool', 'The Cool', 'No necesitas llamar la atención cuando tienes actitud.', 'Café', '#4a2e22',
-        ['cool-studio', 'cool-2'], 'La verdadera actitud no se fuerza, simplemente se lleva. The Cool representa la confianza, la autenticidad y la libertad de ser uno mismo sin necesidad de impresionar a nadie. Su exclusivo diseño bordado y su estilo sofisticado combinan elegancia urbana con una personalidad relajada y desafiante. Creado para quienes destacan sin intentarlo y hacen de su autenticidad su mejor atributo.', { cutout: '/img/cool-cutout.webp', lens: '/img/cool-2.webp' }),
-      P('the-muse', 'The Queen', 'No naciste para encajar. Naciste para reinar.', 'Negro', '#111111',
-        ['muse-studio', 'catalogo/queen-negro-1'], 'Una verdadera reina no necesita demostrar su poder. The Queen representa la elegancia, la seguridad, la independencia y la fuerza femenina. Su exclusivo diseño bordado combina sofisticación y carácter, creado para mujeres que conocen su valor, confían en sus instintos y no necesitan la aprobación de nadie para brillar.', { cutout: '/img/muse-cutout.webp' }),
-      P('the-undercover', 'The Illuminati', 'Mira más allá de lo evidente.', 'Beige arena', '#d8c3a0',
-        ['catalogo/illuminati-beige-1', 'catalogo/illuminati-beige-2', 'catalogo/illuminati-beige-3', 'catalogo/illuminati-beige-4'], 'No todo lo que existe puede verse a simple vista. The Illuminati representa el misterio, la intuición y el poder del conocimiento. Su conejo dentro de un triángulo, bordado en tonos negros y grises con un ojo ámbar, contrasta con su acabado beige arena. Mira más allá de lo evidente.', {}),
+        'Inspirado en la cultura urbana, la rebeldía y la libertad de expresión. Su conejo con bandana representa a quienes no siguen tendencias, sino que crean su propio estilo. Una combinación de carácter, personalidad y actitud callejera.',
+        { cutout: '/img/outlaw-cutout.webp', lens: '/img/outlaw-4.webp', active: false }),
+      P('the-king', 'The Queen', 'Conoce tu valor.', 'Rosa', '#e3a09c',
+        ['negro/queen-rosa-1', 'negro/queen-rosa-2', 'negro/queen-rosa-3'],
+        'Elegante, segura e independiente. The Queen representa a quienes conocen su verdadero valor y no necesitan una corona para demostrarlo. Una declaración de confianza, carácter y poder personal.',
+        { model3d: { color: '#d99894', motif: 'corona' } }),
+      P('the-cool', 'The Cool', 'El estilo no se fuerza, nace contigo.', 'Mostaza', '#c8872e',
+        ['negro/cool-mostaza-1'], 'Representa la confianza de quienes no necesitan demostrar nada a nadie. Su conejo con lentes transmite seguridad, sofisticación y una actitud naturalmente relajada. Un diseño para quienes viven bajo sus propias reglas.',
+        { model3d: { color: '#b97a2c', motif: 'lentes' } }),
+      P('the-muse', 'The Classy', 'Elegancia con alma rebelde.', 'Negro', '#111111',
+        ['negro/classy-negro-1', 'negro/classy-negro-2'],
+        'Inspirado en el glamour clásico de los años 50, combina feminidad, sofisticación y una personalidad que desafía lo convencional. Su coneja con lazo rojo representa a quienes entienden que la verdadera elegancia comienza con la confianza en uno mismo.',
+        { model3d: { color: '#2b2c2e', motif: 'lazo' } }),
+      P('the-undercover', 'The Illuminati', 'Más allá de lo visible.', 'Beige arena', '#d8c3a0',
+        ['negro/illuminati-beige-1', 'negro/illuminati-beige-2', 'negro/illuminati-beige-3', 'negro/illuminati-beige-4', 'negro/illuminati-beige-5'], 'Inspirado en el misterio, la intuición y la búsqueda del conocimiento. Representa a quienes cuestionan lo establecido, observan más allá de las apariencias y se atreven a descubrir lo desconocido.', { model3d: false }),
       P('the-wanderer', 'The Wild', 'Nacido para ser libre.', 'Verde oliva', '#5b5a35',
-        ['catalogo/wild-oliva-1', 'wanderer-1'], 'Todos llevamos un instinto indomable en nuestro interior. The Wild representa la conexión con la naturaleza, la aventura y la necesidad de sentirse libre. Su color verde oliva, acabado tipo gamuza y bordado en tonos verdes, grises y negros reflejan su espíritu natural. Nacido para ser libre.', { cutout: '/img/wanderer-cutout.webp' }),
+        ['negro/wild-oliva-1'], 'Una conexión con nuestros instintos, la naturaleza y el deseo de explorar sin límites. Creado para quienes prefieren las experiencias a las posesiones y nunca renuncian a su espíritu aventurero.', { model3d: false }),
       P('the-lucky', 'The Lucky', 'La suerte se construye.', 'Negro', '#111111',
-        ['catalogo/lucky-negro-1', 'catalogo/lucky-negro-2', 'catalogo/lucky-negro-3', 'catalogo/lucky-negro-4'],
+        ['negro/lucky-negro-1', 'negro/lucky-negro-2', 'negro/lucky-negro-3', 'negro/lucky-negro-4'],
         'Para quienes saben que la suerte no se espera, se sale a buscar. The Lucky lleva al conejo con un trébol de cuatro hojas: un amuleto bordado en relieve sobre gamuza negra, para los que confían en su instinto y van por más. La suerte se construye.',
         { model3d: { color: '#2b2c2e', motif: 'trebol' } }),
-      P('the-undercover-negro', 'The Undercover', 'Pasa desapercibido. Deja huella.', 'Negro', '#111111',
-        ['catalogo/undercover-negro-1', 'catalogo/undercover-negro-2', 'catalogo/undercover-negro-3', 'catalogo/undercover-negro-4'],
-        'Algunos no necesitan mostrarse para hacerse notar. The Undercover lleva al conejo con gorro de lana: discreto, urbano y con carácter. Bordado en relieve sobre gamuza, para quienes se mueven a su manera. Pasa desapercibido. Deja huella.',
+      P('the-undercover-negro', 'The Urban', 'La ciudad es tu territorio.', 'Negro', '#111111',
+        ['negro/urban-negro-1', 'negro/urban-negro-2', 'negro/urban-negro-3', 'negro/urban-negro-4'],
+        'Representa a quienes encuentran inspiración en las calles, disfrutan de la independencia y convierten cada día en una nueva aventura. Una expresión de carácter urbano, autenticidad y libertad.',
         { model3d: { color: '#2b2c2e', motif: 'gorro' } }),
-      P('the-back', 'The Back', 'No sigas a la multitud. Sigue tus instintos.', 'Negro', '#111111',
-        ['catalogo/back-negro-1', 'catalogo/back-negro-2', 'catalogo/back-negro-3'], 'Para quienes no necesitan seguir a nadie para encontrar su propio camino. The Back representa la independencia, la autenticidad y la libertad de vivir bajo tus propias reglas. Su exclusivo diseño bordado combina elegancia y actitud, reflejando el espíritu de quienes se atreven a ser diferentes.', {}),
+      P('the-back', 'The Back', 'Sigue tu propio camino.', 'Negro', '#111111',
+        ['negro/back-negro-1', 'negro/back-negro-2'], 'No necesitas mirar atrás para saber quién eres. The Back representa la independencia, la determinación y la libertad de avanzar sin buscar la aprobación de los demás. Un diseño para quienes tienen claro que su destino les pertenece.', { model3d: false }),
     ])),
     orders: [],
     rights: [],
@@ -118,7 +121,7 @@ export function seedData() {
         { image: '/img/outlaw-3.webp', slug: 'the-outlaw', title: 'Downtown' },
         { image: '/img/outlaw-2.webp', slug: 'the-outlaw', title: 'Close-up' },
       ],
-      announcement: 'Envío gratis en compras sobre $50.000 · Despacho a todo Chile',
+      announcement: 'Despacho a todo Chile',
       lowStockAt: 5,
       custom: { enabled: true, price: 42000, leadTime: '10 días hábiles', label: 'Jockey personalizado' },
       promo: { enabled: false, minQty: 2, percent: 10, label: 'Lleva 2 o más y obtén 10% de descuento' },

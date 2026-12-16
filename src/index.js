@@ -11,7 +11,7 @@ import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import * as store from './lib/store.js';
-import { seedData } from './seed.js';
+import { seedData, INACTIVOS } from './seed.js';
 import { housekeeping } from './lib/orders.js';
 import shop from './routes/shop.js';
 import payments from './routes/payments.js';
@@ -45,7 +45,7 @@ store.mutate((d) => {
   // Migración nombres, descripciones y taglines
   for (const p of d.products) {
     const s = base.find((x) => x.slug === p.slug);
-    if (s) { p.name = s.name; p.story = s.story; p.tagline = s.tagline; p.color = s.color; p.colorHex = s.colorHex; }
+    if (s) { p.name = s.name; p.story = s.story; p.tagline = s.tagline; p.color = s.color; p.colorHex = s.colorHex; p.variantOf = s.variantOf || null; }
   }
   // Catálogo dic-2026: fotos de estudio nuevas en los jockeys existentes (una sola vez, conserva fotos subidas en el admin)
   d.migrations = d.migrations || {};
@@ -59,8 +59,35 @@ store.mutate((d) => {
     }
     d.migrations.catalogo202612 = true;
   }
+  // Catálogo fondo negro (dic-2026): solo se muestran los jockeys con fotos de estudio sobre fondo negro (img/negro).
+  // Reemplaza fotos, recortes y 3D de esos jockeys y desactiva (sin borrar) los que no tienen foto con fondo negro.
+  if (!d.migrations.fondoNegro202612) {
+    for (const s of base) {
+      const p = d.products.find((x) => x.slug === s.slug);
+      if (!p) continue;
+      if (INACTIVOS.includes(s.slug)) { p.active = false; continue; }
+      p.images = s.images; p.active = true; p.variantOf = s.variantOf || null;
+      for (const k of ['cutout', 'lens', 'macro', 'macroHd', 'focus', 'macroFocus']) p[k] = null;
+      p.spin = []; p.hd = [];
+      if (s.model3d !== undefined) p.model3d = s.model3d;
+    }
+    d.migrations.fondoNegro202612 = true;
+  }
+  // Fotos de modelos para the-romantic (banner star en home)
+  if (!d.migrations.modelPhotos202612) {
+    const r = d.products.find((p) => p.slug === 'the-romantic');
+    if (r) {
+      const model = ['/img/romantic-1.webp', '/img/romantic-2.webp', '/img/romantic-3.webp', '/img/romantic-4.webp', '/img/romantic-5.webp'];
+      const existing = new Set(r.images);
+      const toAdd = model.filter((x) => !existing.has(x));
+      if (toAdd.length) r.images = [...r.images, ...toAdd];
+    }
+    d.migrations.modelPhotos202612 = true;
+  }
   // Agrega los jockeys y variantes de color que falten (The Back, The Lucky, The Undercover y colores nuevos)
   for (const s of base) if (!d.products.find((p) => p.slug === s.slug)) d.products.push(s);
+  // Anuncio: solo despacho, sin envío gratis
+  d.settings.announcement = 'Despacho a todo Chile';
 });
 
 const app = express();
