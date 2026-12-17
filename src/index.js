@@ -35,6 +35,7 @@ store.mutate((d) => {
   for (const p of d.products) p.price = 35000;
   if (d.settings.custom) { d.settings.custom.price = 42000; d.settings.custom.leadTime = '10 días hábiles'; }
   if (d.settings.shipping?.courier) d.settings.shipping.courier.eta = '10 días hábiles';
+  if (d.settings.shipping?.rm) d.settings.shipping.rm.eta = '10 días hábiles';   // el despacho es de 10 días también en Santiago
   if (d.settings.shipping?.pickup) d.settings.shipping.pickup.enabled = false;
   // Detalles con bordado 3D (reemplaza todo el array ya que son textos fijos)
   const detalles3d = seedData().products[0]?.details;

@@ -10,7 +10,7 @@ const DETALLES = [
   'Bordado 3D de alta densidad, se eleva del tejido',
   'Acabado suave y aterciopelado al tacto',
   'Visera curva con costuras paralelas',
-  'Cierre trasero ajustable con hebilla metálica',
+  'Cierre trasero ajustable tipo snapback',
   'Talla única ajustable',
 ];
 
@@ -127,7 +127,7 @@ export function seedData() {
       promo: { enabled: false, minQty: 2, percent: 10, label: 'Lleva 2 o más y obtén 10% de descuento' },
       shipping: {
         freeThreshold: 50000,
-        rm: { enabled: true, label: 'Envío Moon Safari (Santiago)', eta: '24 a 48 horas hábiles', comunas: COMUNAS_RM_INICIAL },
+        rm: { enabled: true, label: 'Envío Moon Safari (Santiago)', eta: '10 días hábiles', comunas: COMUNAS_RM_INICIAL },
         courier: { enabled: true, label: 'Courier a domicilio', carriers: ['Starken', 'Chilexpress', 'Blue Express'], eta: '10 días hábiles', regions: COURIER_INICIAL },
         pickup: { enabled: false, label: 'Retiro en tienda', address: 'Dirección por confirmar, Santiago', hours: 'Lunes a viernes, 10:00 a 18:00' },
       },
